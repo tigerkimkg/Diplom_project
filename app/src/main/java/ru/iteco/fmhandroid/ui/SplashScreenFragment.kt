@@ -222,6 +222,8 @@ class SplashScreenFragment : Fragment(R.layout.fragment_splash_screen) {
             }
         }
 
+        EspressoIdlingResources.increment()
+
         binding.splashScreenCircularProgressIndicator.visibility = View.VISIBLE
 
         binding.splashscreenImageView.setImageResource(splashscreenImage.image)
@@ -241,6 +243,7 @@ class SplashScreenFragment : Fragment(R.layout.fragment_splash_screen) {
         super.onDestroyView()
 
         binding.splashScreenCircularProgressIndicator.visibility = View.GONE
+        EspressoIdlingResources.decrement()
         offFullScreen()
     }
 
